@@ -1,0 +1,22 @@
+name: PHP CodeIgniter Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check PHP version
+        run: php -v
+
+      - name: Check PHP files
+        run: |
+          find app -type f -name "*.php" -print0 | xargs -0 -r -n1 php -l
